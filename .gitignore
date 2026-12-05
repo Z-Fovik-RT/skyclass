@@ -1,0 +1,15 @@
+# 打包产物
+*.zip
+*.crx
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 日志
+*.log
