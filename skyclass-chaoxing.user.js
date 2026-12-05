@@ -4907,13 +4907,24 @@
   const fetchFuzzySearch = async (keyword) => {
     const text = String(keyword || "").trim();
     if (!text) return { code: -1004, data: { items: [] }, msg: "请输入题目" };
-    if (getConfiguredAICount()) {
+    const sources = [];
+    if (getConfiguredBankCount() && customAnswerModeAllowsBank()) {
+      const question = { title: text, type: "4", optionsText: [], refer: location.href };
+      const bankResult = await queryAllCustomBanks(question, () => true);
+      if (bankResult && bankResult.answer.length) {
+        return { code: 1, data: { items: [{ title: text, answer: JSON.stringify(bankResult.answer), type: "4", options: "[]" }] }, msg: "" };
+      }
+      sources.push("题库");
+    }
+    if (getConfiguredAICount() && customAnswerModeAllowsAI()) {
       const result = await queryCustomAI({ title: text, type: "4", optionsText: [] });
       if (result && result.answer.length) {
         return { code: 1, data: { items: [{ title: text, answer: JSON.stringify(result.answer), type: "4", options: "[]" }] }, msg: "" };
       }
+      sources.push("AI");
     }
-    return { code: -1004, data: { items: [] }, msg: "当前题库接口只支持整题作答，不能按关键词返回相似题列表" };
+    const detail = sources.length ? `${sources.join(" 和 ")}未返回答案` : "题库与 AI 均未启用";
+    return { code: -1004, data: { items: [] }, msg: `${detail}，请检查「设置 → 题库与 AI」配置` };
   };
   const getAIAnswer = async (question) => {
     if (getConfiguredAICount() && customAnswerModeAllowsAI()) {
