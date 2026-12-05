@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         🌌SkyClass 学习通｜智慧树网课助手
-// @namespace    oolikeABC
+// @namespace    https://github.com/Z-Fovik-RT/skyclass
+// @updateURL    https://raw.githubusercontent.com/Z-Fovik-RT/skyclass/main/skyclass-chaoxing.user.js
+// @downloadURL  https://raw.githubusercontent.com/Z-Fovik-RT/skyclass/main/skyclass-chaoxing.user.js
 // @version      4.10.7
 // @author       oolikeABC
 // @description  学习通｜智慧树｜自动刷课；支持 icodef、N1、大学搜题酱与自定义 AI 接口；视频音频倍速、文档阅读、章节自动切换。
@@ -3137,7 +3139,7 @@
               vue.unref(scriptInfo).version !== vue.unref(latestVersion) ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_3$8, [..._cache[0] || (_cache[0] = [
                 vue.createTextVNode("检测到脚本非最新版本，", -1),
                 vue.createElementVNode("a", {
-                  href: "https://scriptcat.org/zh-CN/script-show-page/2827",
+                  href: "https://github.com/Z-Fovik-RT/skyclass/raw/main/skyclass-chaoxing.user.js",
                   target: "_blank"
                 }, "点我更新", -1)
               ])])) : vue.createCommentVNode("", true),
